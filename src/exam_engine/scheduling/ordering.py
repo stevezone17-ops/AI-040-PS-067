@@ -32,9 +32,13 @@ Unit-test layer: Structural Protocol classes defined below; test stubs
 Complexity
 ----------
 Time:  O(C log C + E) where C = number of courses, E = total enrolments.
-       Building or verifying the enrolment counts takes O(E) if derived from
-       enrolments_by_course / enrolments_by_student, and sorting takes O(C log C).
-Space: O(C) auxiliary space to construct the sorted tuple of courses.
+       When enrolments_by_course is pre-indexed (standard M1 design), querying
+       each course count is O(1) (total O(C)), yielding an overall runtime of
+       O(C log C) dominated by the sorting step. If falling back to scanning
+       enrolments_by_student (e.g. minimal test stubs), the initial aggregation
+       takes O(E) time before the O(C log C) sort.
+Space: O(C) auxiliary space to construct the sorted tuple of courses (and O(C) for
+       the fallback enrolment count cache).
 
 See docs/09_ALGORITHM_DESIGN.md §ALG-05, docs/04_BUSINESS_RULE_REGISTER.md §BR-03,
 and docs/06_CONSTRAINT_CATALOGUE.md §CN-10.

@@ -41,10 +41,16 @@ Unsuccessful placement:
 
 Complexity
 ----------
-Time:   O(C * M * (C_sess + H log H)) where:
+Time:   O(C * M * (C_sess + P) + E) where:
         C = number of courses, M = number of sessions,
-        C_sess = courses assigned per session, H = available halls.
-Space:  O(C + M * H) auxiliary memory for assignments, occupancy, and violations.
+        C_sess = courses assigned per session,
+        P = complexity of packability_checker (e.g. O(H log H + K log H) for Best-Fit
+        Decreasing across H halls and K candidate courses, or O(1) when using aggregate
+        90% capacity ceiling without an external packability checker).
+        E = total student enrolments (scanned once in O(E) if fallback lookup across
+        enrolments_by_student is required when enrolments_by_course is absent;
+        O(1) per lookup when enrolments_by_course is pre-indexed).
+Space:  O(C + M * H) auxiliary memory for assignments, occupancy tracking, and violations.
 
 See docs/09_ALGORITHM_DESIGN.md §ALG-06, docs/04_BUSINESS_RULE_REGISTER.md §BR-03,
 and docs/06_CONSTRAINT_CATALOGUE.md §CN-10.

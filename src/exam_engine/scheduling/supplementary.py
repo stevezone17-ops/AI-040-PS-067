@@ -34,8 +34,9 @@ AS-015  Final Three Active Examination Dates:
 Complexity
 ----------
 Time:   O(1) when enrolment counts are accessed via registry.enrolments_by_course
-        or passed directly.
-Space:  O(1) auxiliary space.
+        or passed directly via enrolment_count. If fallback scanning across
+        registry.enrolments_by_student is required, the initial aggregation takes O(E).
+Space:  O(1) auxiliary space (O(C) if caching fallback counts).
 
 See docs/09_ALGORITHM_DESIGN.md §ALG-07, docs/04_BUSINESS_RULE_REGISTER.md §BR-12,
 and docs/06_CONSTRAINT_CATALOGUE.md §CN-28.
