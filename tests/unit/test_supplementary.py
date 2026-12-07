@@ -16,18 +16,12 @@ Covers:
 
 from __future__ import annotations
 
-import sys
 from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
-from pathlib import Path
 from typing import Any
 
 import pytest
-
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
 
 from exam_engine.scheduling.session_generator import generate_sessions
 from exam_engine.scheduling.supplementary import is_supplementary_eligible

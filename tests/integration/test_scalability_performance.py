@@ -15,27 +15,22 @@ Measures and asserts:
 
 from __future__ import annotations
 
-import sys
 import time
 import tracemalloc
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-from exam_engine.scheduling.scheduler import (
-    ViolationCategory,
-    generate_timetable,
-)
 from tests.integration.fixtures import (
     assert_hard_constraints_satisfied,
     build_scenario_a_small,
     build_scenario_b_medium,
     build_scenario_c_large,
     build_scenario_d_infeasible,
+)
+
+from exam_engine.scheduling.scheduler import (
+    ViolationCategory,
+    generate_timetable,
 )
 
 

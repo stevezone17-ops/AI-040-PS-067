@@ -18,19 +18,9 @@ Verifies:
 
 from __future__ import annotations
 
-import sys
 from datetime import date
-from pathlib import Path
 from typing import Any
 
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-from exam_engine.scheduling.scheduler import (
-    ViolationCategory,
-    generate_timetable,
-)
 from tests.integration.fixtures import (
     IntegrationCourse,
     IntegrationEnrolment,
@@ -41,6 +31,11 @@ from tests.integration.fixtures import (
     SessionSlot,
     assert_hard_constraints_satisfied,
     generate_session_sequence,
+)
+
+from exam_engine.scheduling.scheduler import (
+    ViolationCategory,
+    generate_timetable,
 )
 
 # ---------------------------------------------------------------------------

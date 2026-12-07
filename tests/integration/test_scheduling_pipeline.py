@@ -12,13 +12,16 @@ Verifies that all 6 Week 2 scheduling algorithms cooperate seamlessly:
 
 from __future__ import annotations
 
-import sys
 from datetime import date
-from pathlib import Path
 
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
+from tests.integration.fixtures import (
+    IntegrationExamWindow,
+    IntegrationGeneratedSession,
+    IntegrationTimeInterval,
+    SessionSlot,
+    assert_hard_constraints_satisfied,
+    build_scenario_a_small,
+)
 
 from exam_engine.scheduling.conflict_graph import build_conflict_graph
 from exam_engine.scheduling.gap_validator import build_cohorts_map
@@ -31,14 +34,6 @@ from exam_engine.scheduling.scheduler import (
 from exam_engine.scheduling.session_generator import generate_sessions
 from exam_engine.scheduling.small_course_repair import repair_deferred_courses
 from exam_engine.scheduling.supplementary import is_supplementary_eligible
-from tests.integration.fixtures import (
-    IntegrationExamWindow,
-    IntegrationGeneratedSession,
-    IntegrationTimeInterval,
-    SessionSlot,
-    assert_hard_constraints_satisfied,
-    build_scenario_a_small,
-)
 
 
 def test_step_by_step_pipeline_cooperation() -> None:

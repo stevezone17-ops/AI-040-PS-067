@@ -1,0 +1,4 @@
+hall_id,building_code,floor,rows,columns,capacity
+BLK1-G01,BLOCK-1,0,10,6,60
+BLK1-101,BLOCK-1,1,10,6,60
+BLK2-G01,BLOCK-2,0,8,6,48

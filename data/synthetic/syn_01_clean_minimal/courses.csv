@@ -1,0 +1,7 @@
+course_code,title,department,semester,credits,duration_hours,is_supplementary
+AIML601,Deep Learning,AIML,6,4,3,false
+AIML602,Natural Language Processing,AIML,6,4,3,false
+CSE601,Distributed Systems,CSE,6,4,3,false
+CSE615,Cloud Computing,CSE,6,3,2,false
+ECE609,Embedded Systems Lab,ECE,6,3,3,false
+MAT401S,Engineering Mathematics IV (Supp),MAT,4,4,3,true
