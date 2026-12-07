@@ -1,0 +1,32 @@
+{
+  "commands": [
+    {
+      "command_id": "CMD-001",
+      "type": "MARK_HALL_UNAVAILABLE",
+      "hall_id": "BLK1-101",
+      "target_sessions": ["2026-12-02_FN"],
+      "reason": "Routine electrical check"
+    },
+    {
+      "command_id": "CMD-002",
+      "type": "POSTPONE_COURSE",
+      "course_code": "CSE615",
+      "min_target_date": "2026-12-02",
+      "reason": "Lab conflict adjustment"
+    },
+    {
+      "command_id": "CMD-003",
+      "type": "ADD_LATE_REGISTRANT",
+      "student": {
+        "register_number": "2462999",
+        "programme": "BTech-AIML",
+        "semester": 6,
+        "special_needs": false,
+        "backlog_consent": false
+      },
+      "enrolments": [
+        { "course_code": "AIML601", "is_backlog": false }
+      ]
+    }
+  ]
+}

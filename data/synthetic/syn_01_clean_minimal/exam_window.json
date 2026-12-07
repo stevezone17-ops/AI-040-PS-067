@@ -1,0 +1,11 @@
+{
+  "window_id": "SYN_01_MINIMAL",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-06",
+  "sessions": {
+    "FN": { "start_time": "09:30", "end_time": "12:30" },
+    "AN": { "start_time": "14:00", "end_time": "17:00" }
+  },
+  "holidays": ["2026-12-03"],
+  "closed_slots": []
+}

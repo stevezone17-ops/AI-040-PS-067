@@ -10,13 +10,8 @@ import sys
 from dataclasses import dataclass, field
 from datetime import date
 from enum import Enum
-from pathlib import Path
 
 import pytest
-
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
 
 from exam_engine.scheduling.session_generator import (
     AN_END_MINUTES,
@@ -257,8 +252,11 @@ def test_deterministic_reproducibility() -> None:
     assert first == second
 
 
-def test_missing_m1_domain_raises_clear_dependency_error() -> None:
+def test_missing_m1_domain_raises_clear_dependency_error(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """Calling generate_sessions without M1 domain or stubs raises ModuleNotFoundError."""
+    monkeypatch.setitem(sys.modules, "exam_engine.domain.entities", None)
     window = StubExamWindow(start_date=date(2026, 12, 1), end_date=date(2026, 12, 1))
     with pytest.raises(ModuleNotFoundError, match="exam_engine.domain"):
         generate_sessions(window)

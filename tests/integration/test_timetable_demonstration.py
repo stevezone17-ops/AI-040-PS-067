@@ -6,24 +6,19 @@ and outputs a complete, human-readable timetable and statistical summary.
 
 from __future__ import annotations
 
-import sys
 import time
-from pathlib import Path
 
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-from exam_engine.scheduling.scheduler import (
-    TimetableResult,
-    ViolationCategory,
-    generate_timetable,
-)
 from tests.integration.fixtures import (
     IntegrationRegistry,
     SessionSlot,
     assert_hard_constraints_satisfied,
     build_scenario_a_small,
+)
+
+from exam_engine.scheduling.scheduler import (
+    TimetableResult,
+    ViolationCategory,
+    generate_timetable,
 )
 
 

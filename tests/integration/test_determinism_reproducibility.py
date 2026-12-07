@@ -12,21 +12,16 @@ Verifies:
 from __future__ import annotations
 
 import random
-import sys
-from pathlib import Path
 from typing import Any
 
-SRC_DIR = Path(__file__).resolve().parents[2] / "src"
-if str(SRC_DIR) not in sys.path:
-    sys.path.insert(0, str(SRC_DIR))
-
-from exam_engine.scheduling.scheduler import generate_timetable
 from tests.integration.fixtures import (
     IntegrationRegistry,
     assert_hard_constraints_satisfied,
     build_scenario_a_small,
     build_scenario_b_medium,
 )
+
+from exam_engine.scheduling.scheduler import generate_timetable
 
 
 def test_repeated_execution_is_strictly_idempotent() -> None:
@@ -82,7 +77,7 @@ def test_student_dictionary_insertion_order_invariance() -> None:
     rng = random.Random(54321)
     base_result = generate_timetable(base_reg, repair_small_courses=True)
 
-    for i in range(3):
+    for _ in range(3):
         shuffled_students = list(student_items)
         rng.shuffle(shuffled_students)
 
@@ -138,7 +133,7 @@ def test_stable_violation_and_diagnostic_ordering() -> None:
 
     # Identical violation order and contents
     assert len(res1.violations) == len(res2.violations)
-    for v1, v2 in zip(res1.violations, res2.violations):
+    for v1, v2 in zip(res1.violations, res2.violations, strict=True):
         assert v1.violation_id == v2.violation_id
         assert v1.category == v2.category
         assert v1.code == v2.code

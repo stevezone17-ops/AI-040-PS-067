@@ -1,0 +1,9 @@
+invigilator_id,name,department,max_weekly_sessions,unavailable_dates,external_duties
+INV-001,Dr. Rao,PHY,6,,
+INV-002,Dr. Nair,MAT,6,,
+INV-003,Prof. Iyer,MEC,6,,
+INV-004,Dr. Thomas,BIO,6,,
+INV-005,Prof. Menon,PHY,6,,
+INV-006,Dr. Kapoor,MAT,6,,
+INV-007,Prof. Das,CIV,6,,
+INV-008,Dr. Roy,BIO,6,,

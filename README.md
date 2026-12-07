@@ -106,7 +106,34 @@ AI-040-PS-067/
 │   ├── sample/                    # Official sample dataset (when released by mentors)
 │   └── synthetic/                 # Team-authored edge-case & stress datasets
 ├── output/                        # [PLANNED WEEKS 2-3] Generated schedules & reports (gitignored)
-├── pyproject.toml                 # [PLANNED WEEK 2] Python >=3.10 metadata, pytest & ruff config
-├── .gitignore                     # [PLANNED WEEK 2] Bytecode, venv, output artefacts
-└── README.md                      # [CREATED IN WEEK 1] Project status & navigation
+├── pyproject.toml                 # [CREATED IN WEEK 3] Python >=3.10 metadata, pytest & ruff config
+├── .gitignore                     # [CREATED IN WEEK 3] Bytecode, venv, output artefacts
+└── README.md                      # Project status, CLI manual & navigation
+```
+
+---
+
+## 5. Week 3 Implementation, CLI Execution & Testing
+
+The Week 3 transactional incremental change engine (`src/exam_engine/changes/`), shared domain kernel (`domain/`), physical hall/seat/accessibility allocator (`allocation/`), invigilation engine (`invigilation/`), independent validator (`validation/`), I/O & reporting adapters (`io/`, `reporting/`), `orchestrator.py`, and `cli.py` are implemented on `feature/week3-tanisha` alongside Week 2's `scheduling/` package.
+
+See [`docs/week3/tanisha/WEEK3_IMPLEMENTATION_REPORT.md`](docs/week3/tanisha/WEEK3_IMPLEMENTATION_REPORT.md) for module details and workflows.
+
+### Quickstart Commands
+
+```bash
+# Run full test suite (Week 2 + Week 3)
+pytest -v
+
+# Run CLI on synthetic minimal bundle with incremental commands
+python -m exam_engine.cli \
+  --input-dir data/synthetic/syn_01_clean_minimal \
+  --commands data/synthetic/syn_01_clean_minimal/commands.json \
+  --output-dir output/w3_smoke
+
+# Resume incremental execution from an existing schedule_state.json
+python -m exam_engine.cli \
+  --resume-state output/w3_smoke/schedule_state.json \
+  --commands data/synthetic/syn_01_clean_minimal/commands.json \
+  --output-dir output/w3_resumed
 ```
